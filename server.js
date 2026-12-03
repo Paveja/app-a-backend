@@ -1,5 +1,8 @@
 const http = require('http');
-const users = [{ id: 1, name: 'Asha Rao' }, { id: 2, name: 'Vikram Shah' }];
+const users = [
+  { id: 1, name: 'Asha Rao', email: 'asha@example.com' },
+  { id: 2, name: 'Vikram Shah', email: 'vikram@example.com' }
+];
 
 function handle(req, res) {
   const send = (code, body) => {
