@@ -6,6 +6,7 @@ function handle(req, res) {
     res.writeHead(code, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify(body));
   };
+  if (req.url === '/') return send(200, { message: 'Hello, world!' });
   if (req.url !== '/users') return send(404, { error: 'not found' });
   if (req.headers['x-trace-code'] !== 'ZEBRA42') return send(400, { error: 'missing or wrong trace header' });
   send(200, users);
